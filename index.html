@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinect Healthcare — Long-Standing Customer Relationships</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A0F1A;
+  --ink-2:#3D4F63;
+  --ink-3:#8496A8;
+  --rule:#DDE6EE;
+  --bg:#F8FAFB;
+  --white:#FFFFFF;
+  --teal:#1D8A6A;
+  --teal-pale:#EAF7F2;
+  --gold:#B07A22;
+  --gold-pale:#FBF4E8;
+  --blue:#1A5FA8;
+  --blue-pale:#EBF2FB;
+}
+html{font-size:15px}
+body{font-family:'Archivo',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+
+/* PAGE */
+.page{max-width:960px;margin:0 auto;padding:64px 48px}
+
+/* HEADER */
+.hdr{margin-bottom:56px;padding-bottom:40px;border-bottom:2px solid var(--ink)}
+.hdr-eyebrow{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.hdr-title{font-family:'Playfair Display',serif;font-size:46px;line-height:1.08;color:var(--ink);margin-bottom:16px}
+.hdr-title em{font-style:italic;color:var(--teal)}
+.hdr-deck{font-size:15px;font-weight:300;color:var(--ink-2);max-width:580px;line-height:1.7;margin-bottom:36px}
+.hdr-stats{display:flex;gap:0}
+.hs{padding:0 32px;border-right:1px solid var(--rule)}
+.hs:first-child{padding-left:0}
+.hs:last-child{border-right:none}
+.hs-num{font-family:'Playfair Display',serif;font-size:36px;color:var(--ink);line-height:1}
+.hs-label{font-size:11px;color:var(--ink-3);margin-top:3px;letter-spacing:.04em}
+
+/* SECTION LABEL */
+.sec-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.sec-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--ink);margin-bottom:24px}
+
+/* FEATURED ACCOUNTS */
+.featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2px}
+.feat-card{background:var(--white);padding:28px 30px;position:relative}
+.feat-card.full{grid-column:span 2;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;background:var(--ink)}
+.feat-year-badge{font-family:'Playfair Display',serif;font-size:52px;color:var(--rule);opacity:.25;position:absolute;bottom:16px;right:20px;line-height:1;pointer-events:none}
+.feat-tenure{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.feat-tenure.light{color:var(--teal-pale)}
+.feat-name{font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);margin-bottom:4px;line-height:1.2}
+.feat-name.light{color:white}
+.feat-since{font-size:12px;color:var(--ink-3);margin-bottom:16px}
+.feat-since.light{color:rgba(255,255,255,.5)}
+.feat-metrics{display:flex;gap:24px}
+.fm-val{font-family:'Playfair Display',serif;font-size:24px;color:var(--ink);line-height:1}
+.fm-val.teal{color:var(--teal)}
+.fm-val.light{color:white}
+.fm-val.gold{color:var(--gold-pale)}
+.fm-label{font-size:10px;color:var(--ink-3);margin-top:2px;letter-spacing:.03em}
+.fm-label.light{color:rgba(255,255,255,.45)}
+.feat-note{font-size:12px;color:var(--ink-2);line-height:1.6;padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+.feat-note.light{color:rgba(255,255,255,.65);border-top-color:rgba(255,255,255,.12)}
+
+/* TENURE TABLE */
+.section{margin-bottom:52px}
+.tenure-table{width:100%;border-collapse:collapse}
+.tenure-table thead tr{border-bottom:2px solid var(--ink)}
+.tenure-table th{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:10px 0;text-align:left}
+.tenure-table th.r{text-align:right}
+.tenure-table td{padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:middle}
+.tenure-table tr:last-child td{border-bottom:none}
+.tenure-table tr:hover td{background:none}
+
+.t-name{font-size:13px;font-weight:500;color:var(--ink)}
+.t-since{font-size:11px;color:var(--ink-3);margin-top:1px}
+.t-bar-wrap{width:180px;display:flex;align-items:center;gap:10px}
+.t-bar-track{flex:1;height:5px;background:var(--rule);border-radius:3px;overflow:hidden}
+.t-bar-fill{height:100%;border-radius:3px}
+.t-yrs{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.tier-label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:18px 0 8px;color:var(--ink-3);display:block;border-bottom:1px solid var(--rule)}
+
+/* CHART */
+.chart-wrap{background:var(--white);padding:28px 32px;margin-bottom:2px}
+.cw-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);margin-bottom:4px}
+.cw-sub{font-size:12px;color:var(--ink-3);margin-bottom:20px}
+
+/* FOOTER */
+.footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:13px;color:var(--ink)}
+.footer-note{font-size:11px;color:var(--ink-3)}
+
+@media print{
+  body{background:white}
+  .page{padding:40px}
+  .feat-card.full{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-eyebrow">Due Diligence · Customer Retention</div>
+    <h1 class="hdr-title" style="font-size:28px;font-weight:400;font-family:'Archivo',sans-serif;color:var(--ink-2);letter-spacing:0">Clinect Direct Long-Standing Customer Relationships</h1>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="section">
+    <div class="sec-eyebrow">Spotlight accounts</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2px">
+
+      <!-- Hanger - dark featured -->
+      <div class="feat-card full" style="grid-column:span 2;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;background:var(--ink);padding:32px 36px">
+        <div>
+          <div class="feat-tenure light">9.5 years · Customer since 2017</div>
+          <div class="feat-name light" style="font-size:22px">Hanger Clinic, Inc.</div>
+          <div class="feat-since light">World's largest lower-limb outcomes dataset — built on Clinect</div>
+          <div class="feat-metrics" style="margin-top:18px">
+            <div><div class="fm-val light">$1.32M</div><div class="fm-label light">Lifetime revenue</div></div>
+            <div><div class="fm-val gold">+381%</div><div class="fm-label light">Revenue growth</div></div>
+            <div><div class="fm-val light">$217K</div><div class="fm-label light">2025 ARR</div></div>
+          </div>
+          <div class="feat-note light">Started at $45K in 2017. Grown every single year for nearly a decade. Luma de-installed in 2025 — Clinect now in contracting for expanded scope. No account better demonstrates what long-term product-market fit looks like.</div>
+        </div>
+        <div style="position:relative;height:170px">
+          <canvas id="hangerChart" role="img" aria-label="Hanger Clinic revenue 2017-2025, growing from $45K to $217K"></canvas>
+        </div>
+      </div>
+
+      <!-- UT Austin -->
+      <div class="feat-card" style="border-top:3px solid var(--teal)">
+        <div class="feat-tenure">7.5 years · Customer since 2019</div>
+        <div class="feat-name">UT Austin · Dell Medical School</div>
+        <div class="feat-since">Academic medical anchor</div>
+        <div class="feat-year-badge">2019</div>
+      </div>
+
+      <!-- Charlotte Gastro -->
+      <div class="feat-card" style="border-top:3px solid var(--gold)">
+        <div class="feat-tenure" style="color:var(--gold)">11.5 years · Customer since 2015</div>
+        <div class="feat-name">Charlotte Gastroenterology</div>
+        <div class="feat-since">Longest active relationship in the portfolio</div>
+        <div class="feat-year-badge">2015</div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <!-- DETAILED TABLE -->
+  <div class="section">
+    <div class="sec-eyebrow">Customer detail</div>
+    <div class="sec-title">Tenure by account</div>
+
+    <table class="tenure-table">
+      <thead>
+        <tr>
+          <th style="width:42%">Customer</th>
+          <th>Customer since</th>
+          <th class="r" style="width:220px">Tenure</th>
+        </tr>
+      </thead>
+      <tbody id="tenureTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">Clinect Healthcare, Inc.</div>
+    <div class="footer-note">Prepared for Due Diligence · Confidential · June 2026</div>
+  </div>
+
+</div>
+
+<script>
+const customers = [
+  {name:'Charlotte Gastroenterology',since:2015,tenure:11.5},
+  {name:'Mazzoni Center',since:2015,tenure:11.5},
+  {name:'Gailey Eye Clinic',since:2016,tenure:10.5},
+  {name:'MedFirst Immediate Care & Family Practice',since:2016,tenure:10.5},
+  {name:'Blackstone Valley Community Health Care',since:2017,tenure:9.5},
+  {name:'Hanger Clinic, Inc.',since:2017,tenure:9.5},
+  {name:'Shore Physicians Group',since:2017,tenure:9.5},
+  {name:'Vero Orthopaedics and Neurology',since:2017,tenure:9.5},
+  {name:'Wilmington Surgical Associates',since:2017,tenure:9.5},
+  {name:'ExcelCare Alliance',since:2018,tenure:8.5},
+  {name:'GBS Corp',since:2018,tenure:8.5},
+  {name:'Lowcountry Orthopaedics',since:2018,tenure:8.5},
+  {name:'Complete Care',since:2019,tenure:7.5},
+  {name:'University of Texas at Austin, Dell Medical School',since:2019,tenure:7.5},
+  {name:'Pioneer Valley Pediatrics',since:2020,tenure:6.5},
+  {name:'Tallahassee Orthopedic Clinic',since:2020,tenure:6.5},
+  {name:'United Medical Doctors',since:2020,tenure:6.5},
+  {name:'Aspire Indiana, Inc.',since:2021,tenure:5.5},
+  {name:'California Retina Consultants CRC',since:2021,tenure:5.5},
+  {name:'Comprehensive Ortho & Rehab',since:2021,tenure:5.5},
+  {name:'Palmetto Retina Center',since:2021,tenure:5.5},
+  {name:'Retina Consultants of Houston',since:2021,tenure:5.5},
+  {name:'Texas Health Action',since:2021,tenure:5.5},
+  {name:'VitreoRetinal Surgery VRS',since:2021,tenure:5.5},
+  {name:'Associated Vitreoretinal & Uveitis Consultants',since:2022,tenure:4.5},
+  {name:'Bighorn Valley Community Health Center',since:2022,tenure:4.5},
+  {name:'Colorado Retina Associates',since:2022,tenure:4.5},
+  {name:'Mississippi Retina Associates',since:2022,tenure:4.5},
+  {name:'North Carolina Retina Associates',since:2022,tenure:4.5},
+  {name:'Retina Associates of Utah',since:2022,tenure:4.5},
+  {name:'Retina Consultants of Charleston',since:2022,tenure:4.5},
+  {name:'Tennessee Retina',since:2022,tenure:4.5},
+  {name:'Atria',since:2023,tenure:3.5},
+  {name:'CompleteCare Health Network',since:2023,tenure:3.5},
+  {name:'Florida Retina Institute',since:2023,tenure:3.5},
+  {name:'Gonzaba Medical Group',since:2023,tenure:3.5},
+  {name:'Retina Associates KCR',since:2023,tenure:3.5},
+  {name:'Retina Group of New England',since:2023,tenure:3.5},
+  {name:'Mid Atlantic Retina',since:2024,tenure:2.5},
+  {name:'National Seating & Mobility',since:2024,tenure:2.5},
+  {name:'NE Wisconsin Retina Associates',since:2024,tenure:2.5},
+  {name:'Retina Consultants of Southern Colorado',since:2024,tenure:2.5},
+  {name:'Retina Group of Florida',since:2024,tenure:2.5},
+  {name:'Adapt Health LLC',since:2025,tenure:1.5},
+  {name:'Advanced Orthopaedic Associates',since:2025,tenure:1.5},
+  {name:'Retina Consultants of WV',since:2025,tenure:1.5},
+  {name:'Retina Specialists (Maryland)',since:2025,tenure:1.5},
+  {name:'Rocky Mountain Uveitis',since:2025,tenure:1.5},
+  {name:'Valley Springs Health & Wellness Center',since:2025,tenure:1.5},
+];
+
+function barColor(t) {
+  if (t >= 9)  return '#0A0F1A';
+  if (t >= 7)  return '#1D8A6A';
+  if (t >= 5)  return '#2BA882';
+  if (t >= 3)  return '#6EC4A8';
+  return '#AADDD0';
+}
+
+// Tenure bar chart
+new Chart(document.getElementById('tenureChart'), {
+  type: 'bar',
+  data: {
+    labels: customers.map(c => c.name),
+    datasets: [{
+      data: customers.map(c => c.tenure),
+      backgroundColor: customers.map(c => barColor(c.tenure)),
+      borderRadius: 3,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#0A0F1A',
+        titleFont: { family: 'Archivo', size: 12 },
+        bodyFont: { family: 'Archivo', size: 12 },
+        callbacks: {
+          label: ctx => ` ${ctx.raw} years · customer since ${customers[ctx.dataIndex].since}`
+        }
+      }
+    },
+    scales: {
+      x: {
+        min: 0, max: 13,
+        ticks: { stepSize: 1, callback: v => v === 0 ? '' : v + ' yr' + (v===1?'':'s'), font: { size: 11, family: 'Archivo' }, color: '#8496A8' },
+        grid: { color: 'rgba(0,0,0,0.05)' },
+        border: { display: false }
+      },
+      y: {
+        ticks: { font: { size: 11, family: 'Archivo' }, color: '#3D4F63' },
+        grid: { display: false },
+        border: { display: false }
+      }
+    }
+  }
+});
+
+// Hanger sparkline
+new Chart(document.getElementById('hangerChart'), {
+  type: 'line',
+  data: {
+    labels: ['2017','2018','2019','2020','2021','2022','2023','2024','2025'],
+    datasets: [{
+      data: [45060, 93680, 115230, 128180, 142035, 156529, 156780, 191780, 216780],
+      borderColor: '#1D8A6A',
+      backgroundColor: 'rgba(29,138,106,.15)',
+      borderWidth: 2,
+      pointRadius: 3,
+      pointBackgroundColor: '#1D8A6A',
+      fill: true,
+      tension: 0.4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#0A0F1A',
+        callbacks: { label: ctx => ' $' + Math.round(ctx.raw / 1000) + 'K' }
+      }
+    },
+    scales: {
+      x: { ticks: { font: { size: 10, family: 'Archivo' }, color: 'rgba(255,255,255,.4)' }, grid: { display: false }, border: { display: false } },
+      y: { ticks: { callback: v => '$' + Math.round(v/1000) + 'K', font: { size: 10, family: 'Archivo' }, color: 'rgba(255,255,255,.4)' }, grid: { color: 'rgba(255,255,255,.08)' }, border: { display: false } }
+    }
+  }
+});
+
+// Build tenure table
+const tiers = [
+  { label: '9–12 years', min: 9, color: '#0A0F1A' },
+  { label: '7–9 years',  min: 7, color: '#1D8A6A' },
+  { label: '5–7 years',  min: 5, color: '#2BA882' },
+  { label: '3–5 years',  min: 3, color: '#6EC4A8' },
+  { label: '1–3 years',  min: 0, color: '#AADDD0' },
+];
+const tbody = document.getElementById('tenureTableBody');
+tiers.forEach(tier => {
+  const group = customers.filter(c => c.tenure >= tier.min && (tier === tiers[tiers.length-1] || c.tenure < tiers[tiers.indexOf(tier)-1+1]?.min || tier.min === 0));
+  // simpler: filter by range
+  const inTier = customers.filter(c => {
+    const idx = tiers.indexOf(tier);
+    const nextMin = idx > 0 ? tiers[idx-1].min : 999;
+    return c.tenure >= tier.min && c.tenure < nextMin;
+  });
+  if (!inTier.length) return;
+  const labelRow = document.createElement('tr');
+  labelRow.innerHTML = `<td colspan="3"><span class="tier-label" style="color:${tier.color}">${tier.label}</span></td>`;
+  tbody.appendChild(labelRow);
+  inTier.forEach(c => {
+    const pct = (c.tenure / 12) * 100;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="t-name">${c.name}</div></td>
+      <td><div class="t-since">Since ${c.since}</div></td>
+      <td>
+        <div class="t-bar-wrap" style="justify-content:flex-end">
+          <div class="t-yrs">${c.tenure} yrs</div>
+          <div class="t-bar-track" style="width:120px">
+            <div class="t-bar-fill" style="width:${pct}%;background:${tier.color}"></div>
+          </div>
+        </div>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+});
+</script>
+</body>
+</html>
